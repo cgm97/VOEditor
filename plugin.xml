@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension
+         point="org.eclipse.ui.editors">
+      <editor
+            class="com.sef.ide.voeditor.editor.VoEditor"
+            default="false"
+            extensions="java"
+            icon="icons/jnbLogo.png"
+            id="com.sef.ide.voeditor.editor.VoEditor"
+            name="SEF VO Editor">
+      </editor>
+
+   </extension>
+   <extension
+         point="org.eclipse.core.runtime.preferences">
+		<initializer
+		    class="com.sef.ide.voeditor.preferences.RPMConnectionPreferences">
+		</initializer>
+   </extension>
+   
+   <extension
+        point="org.eclipse.ui.startup">
+        <startup class="com.sef.ide.voeditor.RPMConnectActivator"/>
+    </extension>>
+    
+	<extension
+         point="org.eclipse.ui.newWizards">
+    <category
+          id="com.sef.ide.voeditor.newWizards.category"
+          name="SEF VO Editor">
+    </category>
+      <wizard
+            category="com.sef.ide.voeditor.newWizards.category"
+            class="com.sef.ide.voeditor.wizards.NewVoClassWizard"
+            icon="icons/jnbLogo.png"
+            id="com.sef.ide.voeditor.wizards.NewVoClassWizard"
+            name="New VO Class"
+            project="true">
+      </wizard>  
+   </extension>
+   
+</plugin>

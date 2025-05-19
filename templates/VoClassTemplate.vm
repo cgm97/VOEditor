@@ -1,0 +1,27 @@
+$packageName
+
+$importName
+
+$classDesc
+public class $className#if($extendsClass) extends $extendsClass#end {
+
+#foreach( $field in $fields )
+#if($field.fieldDesc !="")
+	/**
+	* $field.fieldDesc
+	*/
+#end
+	@ColumnName("$field.fieldKor")
+#if($field.fieldScale != "0")
+	@ColumnLength(value=$field.fieldLen, scale=$field.fieldScale)
+#else
+	@ColumnLength($field.fieldLen)
+#end
+#if($field.fieldInitValue != "")
+	@InitValue("$field.fieldInitValue")
+#end
+	private $field.fieldType $field.fieldEnc;
+	
+#end
+$methods
+}
