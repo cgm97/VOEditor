@@ -31,8 +31,10 @@ Eclipse 환경에 최적화된 VO 클래스 자동 생성기입니다.
 2. 우클릭 → `Open With` → **VO Editor** 클릭
 3. 에디터에서 VO Meta 정의
 4. `VO File Generate` 클릭
-5. 자동 코드 생성 완료 🎉
+5. 자동 코드 생성 완료 🎉  
 
+---
+VO-Extends : VO class extends 관련 Java modules  
 ---
 
 ## 💡 플러그인
