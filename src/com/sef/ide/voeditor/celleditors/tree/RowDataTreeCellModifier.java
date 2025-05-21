@@ -1,9 +1,7 @@
 package com.sef.ide.voeditor.celleditors.tree;
 
 import org.eclipse.jface.viewers.ICellModifier;
-import org.eclipse.jface.viewers.TableViewer;
 import org.eclipse.jface.viewers.TreeViewer;
-import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Item;
 
 import com.sef.ide.voeditor.tag.EditorGridProp;
@@ -37,6 +35,13 @@ public class RowDataTreeCellModifier implements ICellModifier {
     public boolean canModify(Object element, String property) {
     	if (element instanceof FieldMeta) {
             FieldMeta node = (FieldMeta) element;
+            
+            // 자식이 있으면 데이터길이는 자식들의 길이 자동계산 - 수정불가
+            if(EditorGridProp.HEADER_NAME.getDefaultArr()[4].equals(property)) {
+            	if(node.getChildren().size() > 0) {
+            		return false;
+            	}
+            }
             return node.isParent(); // 부모만 수정 가능
         }
         return false;

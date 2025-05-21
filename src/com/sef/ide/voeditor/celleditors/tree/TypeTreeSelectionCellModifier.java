@@ -12,7 +12,6 @@ import org.eclipse.jface.viewers.DialogCellEditor;
 import org.eclipse.jface.viewers.EditingSupport;
 import org.eclipse.jface.viewers.TreeViewer;
 import org.eclipse.swt.widgets.Control;
-import org.eclipse.swt.widgets.List;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.dialogs.SelectionDialog;
@@ -70,27 +69,22 @@ public class TypeTreeSelectionCellModifier extends EditingSupport {
 						 IType resultType = (IType) types[0];
 						 String result = resultType.getFullyQualifiedName();
 						 
-						 if(StringUtil.matchVoName(result)) {
+						// element의 FieldMeta에 선택한 값 설정
+						 if (element instanceof FieldMeta) {
+							 FieldMeta fieldMeta = (FieldMeta) element;
 							 
-							 ArrayList<FieldMeta> childList = VoUtil.getFieldMetaList(VoUtil.getCompilationUnit(resultType, result), 1);
-							 
-							 // element의 FieldMeta에 선택한 값 설정
-							 if (element instanceof FieldMeta) {
-								 FieldMeta fieldMeta = (FieldMeta) element;
+							 if(StringUtil.matchVoName(result)) {
+								 ArrayList<FieldMeta> childList = VoUtil.getFieldMetaList(VoUtil.getCompilationUnit(resultType, result), 1);
+								 
 								 fieldMeta.setFieldLen(VoUtil.calculateVoLength(childList));
-								 fieldMeta.setChildren(childList);
+								 fieldMeta.setChildren(childList);		 
 							 }
-						 }
-						 else {
-							// element의 FieldMeta에 선택한 값 설정
-							 if (element instanceof FieldMeta) {
-								 FieldMeta fieldMeta = (FieldMeta) element;
+							 else {
 								 fieldMeta.setFieldLen("0");
 								 fieldMeta.setChildren(new ArrayList<FieldMeta>());
-							 }
+							 } 
 						 }
-			                
-						 return result;
+						 return result; 
 					 }
 				} catch (JavaModelException e) {
 					// TODO Auto-generated catch block
